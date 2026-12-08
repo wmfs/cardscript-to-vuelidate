@@ -1,3 +1,14 @@
+## [1.70.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.69.0...v1.70.0) (2026-12-08)
+
+### New Feature(s) :rocket:
+
+* [sc-34700] Address picker (Input.Address) and consistent map pins and popups ([#355](https://github.com/wmfs/cardscript-to-vuelidate/issues/355)) ([3dfd848](https://github.com/wmfs/cardscript-to-vuelidate/commit/3dfd8489226eaa58ec3d5eba40253104f6e0960e))
+
+### CICD Configuration Changes :construction_worker:
+
+* add tymly-ci commit check [sc-34622] ([01b7ad9](https://github.com/wmfs/cardscript-to-vuelidate/commit/01b7ad914cfb39b8c262056e1b5f5bef7f1521ba))
+* use wmfs/tymly-ci@1 [sc-34622] ([#354](https://github.com/wmfs/cardscript-to-vuelidate/issues/354)) ([69396fd](https://github.com/wmfs/cardscript-to-vuelidate/commit/69396fd1a7b005bbf0c1a43f9744a5b2831e1a19))
+
 ## [1.69.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.68.0...v1.69.0) (2026-11-18)
 
 ### Build system dependencies :hammer:
