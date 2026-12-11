@@ -1,3 +1,14 @@
+## [1.71.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.70.0...v1.71.0) (2026-12-11)
+
+### New Feature(s) :rocket:
+
+* cardscript plugins; Input.Address moves to tymly-address-picker [sc-34960] ([#358](https://github.com/wmfs/cardscript-to-vuelidate/issues/358)) ([bfaebe5](https://github.com/wmfs/cardscript-to-vuelidate/commit/bfaebe56d45ce3e3c3e92d9cd66565b67d7169fa))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency cz-conventional-changelog to v6 ([#356](https://github.com/wmfs/cardscript-to-vuelidate/issues/356)) ([2063677](https://github.com/wmfs/cardscript-to-vuelidate/commit/20636776ba7baef5ef326b2e566e53653183f5d4))
+* **deps-dev:** update dependency semantic-release to v26 ([#357](https://github.com/wmfs/cardscript-to-vuelidate/issues/357)) ([eb40b5d](https://github.com/wmfs/cardscript-to-vuelidate/commit/eb40b5d635715312f5f4c5eec88cef75c2846ff0))
+
 ## [1.70.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.69.0...v1.70.0) (2026-12-08)
 
 ### New Feature(s) :rocket:
