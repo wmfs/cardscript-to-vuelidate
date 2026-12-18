@@ -1,3 +1,10 @@
+## [1.73.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.72.0...v1.73.0) (2026-12-18)
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update devdependencies (non-major) ([#360](https://github.com/wmfs/cardscript-to-vuelidate/issues/360)) ([b482315](https://github.com/wmfs/cardscript-to-vuelidate/commit/b4823156c2b8ac38e7d39f6e62170218659ac181))
+* **deps:** update dependency @wmfs/cardscript-schema to v1.48.0 ([#361](https://github.com/wmfs/cardscript-to-vuelidate/issues/361)) ([80b9900](https://github.com/wmfs/cardscript-to-vuelidate/commit/80b9900175eca6fa04a4424ee329c3dc9ebd9815))
+
 ## [1.72.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.71.0...v1.72.0) (2026-12-14)
 
 ### Build system dependencies :hammer:
