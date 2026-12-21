@@ -9,8 +9,8 @@
   ],
   "main": "./lib/index.js",
   "dependencies": {
-    "@wmfs/json-to-vuelidate": "1.51.0",
-    "@wmfs/cardscript-schema": "1.50.0",
+    "@wmfs/json-to-vuelidate": "1.52.0",
+    "@wmfs/cardscript-schema": "1.56.0",
     "dottie": "2.0.7"
   },
   "devDependencies": {
