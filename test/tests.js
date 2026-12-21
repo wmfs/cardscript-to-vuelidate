@@ -54,7 +54,8 @@ const FORM = {
     },
     {
       id: 'inputEmail',
-      type: 'Input.Email'
+      type: 'Input.Text',
+      style: 'email'
     },
     {
       id: 'badList',
@@ -142,5 +143,29 @@ describe('Plugin element validation', () => {
     expect(vuelidate.w.minLength).to.eql(undefined)
     expect(vuelidate.wExtra.postcode.$validator).to.be.a('function')
     expect(messages.w).to.eql('Pick one')
+  })
+})
+
+describe('Input.Text style and maxLength (sc-34883)', () => {
+  const card = element => ({ type: 'AdaptiveCard', body: [element] })
+
+  it('checks the format for style tel and email', () => {
+    expect(converter(card({ id: 'p', type: 'Input.Text', style: 'tel' }))[0].p.telephoneNumber.$validator).to.be.a('function')
+    expect(converter(card({ id: 'e', type: 'Input.Text', style: 'email' }))[0].e.email.$validator).to.be.a('function')
+    expect(converter(card({ id: 't', type: 'Input.Text', style: 'text' }))[0].t).to.eql(undefined)
+  })
+
+  it('ignores style on several lines', () => {
+    expect(converter(card({ id: 'e', type: 'Input.Text', style: 'email', isMultiline: true }))[0].e).to.eql(undefined)
+  })
+
+  it('checks maxLength, the character count limit', () => {
+    const [vuelidate] = converter(card({ id: 'n', type: 'Input.Text', maxLength: 200 }))
+    expect(vuelidate.n.maxLength.$params.max).to.eql(200)
+  })
+
+  it('lets validation.maxLength win over maxLength', () => {
+    const [vuelidate] = converter(card({ id: 'n', type: 'Input.Text', maxLength: 200, validation: { maxLength: 50 } }))
+    expect(vuelidate.n.maxLength.$params.max).to.eql(50)
   })
 })
