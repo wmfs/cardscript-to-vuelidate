@@ -72,20 +72,21 @@ const FORM = {
       }
     },
     {
-      id: 'apiLookup',
-      type: 'Input.ApiLookup',
-      resultsCard: {
-        body: [
-          {
-            id: 'apiLookupList',
-            type: 'List',
-            selectionType: 'single',
-            validation: {
-              required: true
-            }
+      type: 'Container',
+      bordered: true,
+      items: [
+        { id: 'searchName', type: 'Input.Text' },
+        { type: 'ActionSet', actionStyle: 'buttons', actions: [{ type: 'Action.Execute', id: 'people', stateMachineName: 'a_1_0', input: { name: '$.searchName' }, ctxPaths: { results: 'rows' } }] },
+        {
+          id: 'peopleList',
+          type: 'List',
+          lookup: 'people',
+          selectionType: 'single',
+          validation: {
+            required: true
           }
-        ]
-      }
+        }
+      ]
     }
   ]
 }
@@ -113,7 +114,8 @@ describe('Test the vuelidate converter', () => {
 
     console.log('\n------\n', vuelidate)
     // expect(vuelidate.list.required).to.be.a('function')
-    // expect(vuelidate.apiLookup.params.apiLookupList.required).to.be.a('function')
+    // A lookup's results list is validated like any other input (sc-35263)
+    expect(vuelidate.peopleList.required.$validator).to.be.a('function')
   })
 })
 
