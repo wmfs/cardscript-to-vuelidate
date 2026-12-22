@@ -1,3 +1,9 @@
+## [1.76.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.75.0...v1.76.0) (2026-12-22)
+
+### New Feature(s) :rocket:
+
+* [sc-35263] Retire Input.ApiLookup: move cards to independent inputs and Action.ApiLookup ([#365](https://github.com/wmfs/cardscript-to-vuelidate/issues/365)) ([9157931](https://github.com/wmfs/cardscript-to-vuelidate/commit/9157931d387227fb306d59eeca6d5dcc71ffc065))
+
 ## [1.75.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.74.0...v1.75.0) (2026-12-22)
 
 ### Build system dependencies :hammer:
