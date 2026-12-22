@@ -76,7 +76,7 @@ const FORM = {
       bordered: true,
       items: [
         { id: 'searchName', type: 'Input.Text' },
-        { type: 'ActionSet', actionStyle: 'buttons', actions: [{ type: 'Action.ApiLookup', id: 'people', stateMachineName: 'a_1_0', input: { name: '$.searchName' }, ctxPaths: { results: 'rows' } }] },
+        { type: 'ActionSet', actionStyle: 'buttons', actions: [{ type: 'Action.Execute', id: 'people', stateMachineName: 'a_1_0', input: { name: '$.searchName' }, ctxPaths: { results: 'rows' } }] },
         {
           id: 'peopleList',
           type: 'List',
