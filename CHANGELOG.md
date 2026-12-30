@@ -1,3 +1,10 @@
+## [1.77.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.76.0...v1.77.0) (2026-12-30)
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency semantic-release to v26.0.3 ([#367](https://github.com/wmfs/cardscript-to-vuelidate/issues/367)) ([102987c](https://github.com/wmfs/cardscript-to-vuelidate/commit/102987c6cd7c767facf5c5c3d3cd0049907d12f0))
+* **deps:** update dependency @wmfs/cardscript-schema to v1.58.0 ([#366](https://github.com/wmfs/cardscript-to-vuelidate/issues/366)) ([69c0a29](https://github.com/wmfs/cardscript-to-vuelidate/commit/69c0a295f59c6361e2777ed64c725512e1651746))
+
 ## [1.76.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.75.0...v1.76.0) (2026-12-22)
 
 ### New Feature(s) :rocket:
