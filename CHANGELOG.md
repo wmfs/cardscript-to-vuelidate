@@ -1,3 +1,9 @@
+## [1.78.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.77.0...v1.78.0) (2026-12-30)
+
+### New Feature(s) :rocket:
+
+* [sc-34883] Input.Text style (tel, email), autocomplete and character count; merge Input.Email, TelephoneNumber and Name ([#364](https://github.com/wmfs/cardscript-to-vuelidate/issues/364)) ([dd99b93](https://github.com/wmfs/cardscript-to-vuelidate/commit/dd99b93983ca6e1bb949aff93a60b806102112bb))
+
 ## [1.77.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.76.0...v1.77.0) (2026-12-30)
 
 ### Build system dependencies :hammer:
