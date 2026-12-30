@@ -1,3 +1,22 @@
+## [1.77.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.76.0...v1.77.0) (2026-12-30)
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency semantic-release to v26.0.3 ([#367](https://github.com/wmfs/cardscript-to-vuelidate/issues/367)) ([102987c](https://github.com/wmfs/cardscript-to-vuelidate/commit/102987c6cd7c767facf5c5c3d3cd0049907d12f0))
+* **deps:** update dependency @wmfs/cardscript-schema to v1.58.0 ([#366](https://github.com/wmfs/cardscript-to-vuelidate/issues/366)) ([69c0a29](https://github.com/wmfs/cardscript-to-vuelidate/commit/69c0a295f59c6361e2777ed64c725512e1651746))
+
+## [1.76.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.75.0...v1.76.0) (2026-12-22)
+
+### New Feature(s) :rocket:
+
+* [sc-35263] Retire Input.ApiLookup: move cards to independent inputs and Action.ApiLookup ([#365](https://github.com/wmfs/cardscript-to-vuelidate/issues/365)) ([9157931](https://github.com/wmfs/cardscript-to-vuelidate/commit/9157931d387227fb306d59eeca6d5dcc71ffc065))
+
+## [1.75.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.74.0...v1.75.0) (2026-12-22)
+
+### Build system dependencies :hammer:
+
+* **deps:** update [@wmfs](https://github.com/wmfs) packages ([#363](https://github.com/wmfs/cardscript-to-vuelidate/issues/363)) ([18ff94d](https://github.com/wmfs/cardscript-to-vuelidate/commit/18ff94d3fc44c9608e1930cdaea45b44c65de93a))
+
 ## [1.74.0](https://github.com/wmfs/cardscript-to-vuelidate/compare/v1.73.0...v1.74.0) (2026-12-21)
 
 ### Build system dependencies :hammer:
