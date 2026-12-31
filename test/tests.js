@@ -171,3 +171,66 @@ describe('Input.Text style and maxLength (sc-34883)', () => {
     expect(vuelidate.n.maxLength.$params.max).to.eql(50)
   })
 })
+
+describe('Dates and times (sc-34894)', () => {
+  const rulesFor = element => converter({ type: 'AdaptiveCard', body: [{ id: 'a', ...element }] })[0].a
+  const now = new Date(2026, 11, 30, 14, 30)
+  const run = (rule, value, answers = {}) => rule.$validator.call({ now }, value, answers)
+
+  it('must be real, whether or not there are other rules', () => {
+    for (const type of ['Input.Date', 'Input.DateTime', 'Input.Time']) {
+      const { realDate, minimumDate, maximumDate } = rulesFor({ type })
+      expect(run(realDate, null), type).to.eql(true)
+      expect(run(realDate, 'soon').$valid, type).to.eql(false)
+      expect([minimumDate, maximumDate], type).to.eql([undefined, undefined])
+    }
+    expect(Object.keys(rulesFor({ type: 'Input.Date', validation: { required: true } }))).to.eql(['required', 'realDate'])
+  })
+
+  it('says what is missing, for the message', () => {
+    expect(run(rulesFor({ type: 'Input.Date' }).realDate, '31//2026')).to.eql({ $valid: false, rule: 'realDate', problem: 'missing', missing: ['month'] })
+  })
+
+  it('checks what was typed while there is no answer', () => {
+    const { realDate } = rulesFor({ type: 'Input.Date', validation: { required: true } })
+    expect(run(realDate, null, { a_$TYPED: '31/2/2026' }).problem).to.eql('real')
+    expect(run(realDate, '2026-01-31', { a_$TYPED: '31/2/2026' })).to.eql(true)
+  })
+
+  it('checks min and max, and says which limit', () => {
+    const { minimumDate, maximumDate } = rulesFor({ type: 'Input.DateTime', min: '$.from', max: '$NOW' })
+    const from = '2026-12-30T10:00:00+00:00'
+    expect(run(minimumDate, '30/12/2026 09:59', { from }).limit.from).to.eql('$.from')
+    expect(run(minimumDate, '30/12/2026 10:00', { from })).to.eql(true)
+    expect(run(maximumDate, '30/12/2026 14:30', { from })).to.eql(true)
+    expect(run(maximumDate, '30/12/2026 14:31', { from }).limit.from).to.eql('$NOW')
+  })
+
+  it('works out the limit when it checks', () => {
+    const { maximumDate } = rulesFor({ type: 'Input.Date', max: '$TODAY' })
+    expect(maximumDate.$validator.call({ now }, '31/12/2026', {}).$valid).to.eql(false)
+    expect(maximumDate.$validator.call({ now: new Date(2026, 11, 31) }, '31/12/2026', {})).to.eql(true)
+  })
+})
+
+describe('Date range (sc-34894)', () => {
+  const now = new Date(2026, 11, 30, 14, 30)
+  const rulesFor = element => converter({ type: 'AdaptiveCard', body: [{ id: 'dates', type: 'Input.DateRange', startId: 'from', endId: 'to', ...element }] })[0]
+  const run = (rule, answers) => rule.$validator.call({ now }, undefined, answers)
+
+  it('has its rules under its own id', () => {
+    const rules = rulesFor({ max: '$TODAY' })
+    expect(Object.keys(rules)).to.eql(['dates'])
+    expect(Object.keys(rules.dates)).to.eql(['dateRange'])
+    expect(run(rules.dates.dateRange, { from: '2026-12-01', to: null })).to.eql(true)
+    expect(run(rules.dates.dateRange, { from: '2026-12-02', to: '2026-12-01' })).to.eql({ $valid: false, rule: 'rangeOrder', end: 'end' })
+    expect(run(rules.dates.dateRange, { from: '2026-12-31' }).rule).to.eql('maximumDate')
+  })
+
+  it('required means both dates', () => {
+    const { required } = rulesFor({ validation: { required: true } }).dates
+    expect(run(required, { from: '2026-12-01', to: null })).to.eql(false)
+    expect(run(required, { from: null, to: '2026-12-01' })).to.eql(false)
+    expect(run(required, { from: '2026-12-01', to: '2026-12-01' })).to.eql(true)
+  })
+})
